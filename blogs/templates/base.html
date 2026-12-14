@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>榕下 · 校园随笔</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:930px;padding:0 5% 70px;color:#153f38;background:#faf9f3;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header,nav,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{padding:24px 0;border-bottom:1px solid #bfcac1}
+a{color:inherit;text-underline-offset:5px}a:hover{color:#a04421}
+.logo,h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.35}
+.logo{font-weight:bold;font-size:24px;text-decoration:none}h1{font-size:clamp(32px,6vw,54px);margin:12px 0 24px}
+h2{font-size:26px;margin:10px 0}h2 a{text-decoration:none}
+main{margin:45px 0}article{padding:26px 0;border-bottom:1px solid #bfcac1}
+small,time,.helptext{font-size:14px;color:#526860}b,.errorlist{color:#a04421}
+button,.btn{cursor:pointer;background:#154f43;color:white;padding:9px 18px;border:none;border-radius:6px;text-decoration:none;font:inherit}
+button:hover,.btn:hover{background:#246355;color:white}
+input,textarea{display:block;width:100%;background:white;padding:12px;border:1px solid #99ada1;border-radius:6px;font:inherit;color:inherit}
+.search{display:flex;gap:8px}.search button{flex:none}.logout{background:none;color:inherit;padding:0}
+.notice{padding:10px 15px;background:#e2eee6}label{font-weight:bold}
+</style>
+<header><a class="logo" href="/">榕下 <small> / 校园随笔</small></a>
+<nav>{% if user.is_authenticated %}<span>{{ user.username }}</span><a href="{% url 'new' %}" class="btn">写文章</a>
+<form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="logout">退出</button></form>
+{% else %}<a href="{% url 'login' %}">登录</a><a class="btn" href="{% url 'signup' %}">注册</a>{% endif %}</nav></header>
+<main>{% for msg in messages %}<p class="notice">{{ msg }}</p>{% endfor %}
+{% block content %}{% endblock %}</main></html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<nav><button>{% if heading == "写文章" %}发布{% elif heading == "编辑文章" %}保存修改{% else %}{{ heading }}{% endif %}</button><a href="/">返回首页</a></nav>
+</form>{% endblock %}

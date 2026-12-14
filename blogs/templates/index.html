@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<b>FIELD NOTES &nbsp; / &nbsp; SZU</b>
+<h1>校园手记</h1>
+<form class="search"><input aria-label="搜索文章" name="q" maxlength="80" value="{{ q }}" placeholder="搜索标题或正文"><button>搜索</button></form>
+<p class="row"><small>{{ posts|length }} 篇 · 按发布时间从早到晚</small>{% if q %}<a href="/">清除筛选</a>{% endif %}</p>
+{% for post in posts %}
+<article><div class="row"><time>{{ post.date_added|date:"Y.m.d H:i" }} · {{ post.owner }}</time>
+{% if user.pk == post.owner_id %}<a href="{% url 'edit' post.pk %}">编辑</a>{% endif %}</div>
+<h2><a href="{% url 'detail' post.pk %}">{{ post.title }}</a></h2>
+{{ post.text|linebreaks }}
+</article>
+{% empty %}<p>{% if q %}没有匹配的文章，试试其他关键词。{% else %}还没有文章，登录后写下第一篇吧。{% endif %}</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row"><a href="/">← 全部文章</a>{% if user.pk == post.owner_id %}<a href="{% url 'edit' post.pk %}">编辑</a>{% endif %}</div>
+<article><time>{{ post.date_added|date:"Y.m.d H:i" }} · {{ post.owner }}</time>
+<h1>{{ post.title }}</h1>{{ post.text|linebreaks }}</article>
+{% endblock %}
